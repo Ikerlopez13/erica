@@ -362,9 +362,11 @@ body {
         radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.4) 0%, transparent 20%);
     z-index: 1000;
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
+    /* Allow scrolling */
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 20px 0;
 }
 
 #celebration-container.hidden {
@@ -375,6 +377,10 @@ body {
     position: relative;
     text-align: center;
     animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    margin: auto;
+    /* Vertically center in flex container */
+    width: 100%;
+    /* Ensure full width for centering alignment */
 }
 
 .celebration-content h1 {
@@ -386,36 +392,42 @@ body {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
 
+/* GIFs Side by Side */
+.gifs-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 20px;
+    /* Space for roses below */
+}
+
 .cr7-gif {
-    max-width: 90%;
-    max-height: 75vh;
-    /* Larger */
+    height: 350px;
+    /* Fixed height for consistency */
+    width: auto;
+    /* Adjust width naturally */
+    max-width: 45%;
+    /* Don't overflow container */
+    object-fit: contain;
+    /* Show the entire image, do not crop */
     border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    z-index: 100;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Roses below GIFs */
+.roses-bottom {
     position: relative;
-}
-
-.roses-left,
-.roses-right {
-    position: absolute;
-    bottom: -30px;
-    /* Moved up slightly */
-    width: 350px;
-    /* Slightly larger roses */
+    /* Normal flow */
+    display: block;
+    margin: 0 auto;
+    /* Center horizontally */
+    width: 300px;
+    /* Smaller size */
+    max-width: 80%;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
     z-index: 101;
-    pointer-events: none;
-}
-
-.roses-right {
-    right: -50px;
-    /* Overlap more */
-    transform: rotate(-20deg);
-}
-
-.roses-left {
-    left: -100px;
-    transform: rotate(20deg) scaleX(-1);
 }
 
 @keyframes popIn {
