@@ -1,0 +1,529 @@
+:root {
+    --bg-color: #ffcbd1;
+    --paper-color: #fdf5e6;
+    --text-color: #5a3e36;
+    --accent-color: #d32f2f;
+    --envelope-color: #ff8fa3;
+    --envelope-shadow: #e07083;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.4) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.4) 0%, transparent 20%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Dancing Script', cursive;
+    overflow: hidden;
+    position: relative;
+}
+
+.flower-decoration {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background-repeat: no-repeat;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.flower-decoration.left {
+    left: 0;
+    background-image: url('flowers.png');
+    background-size: cover;
+    width: 200px;
+    /* Adjust based on image aspect ratio */
+}
+
+.flower-decoration.right {
+    right: 0;
+    background-image: url('flowers.png');
+    background-size: cover;
+    width: 200px;
+    transform: scaleX(-1);
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    padding: 20px;
+    perspective: 1000px;
+    opacity: 1;
+    transition: opacity 1s ease-in;
+}
+
+.container.hidden {
+    display: none;
+    opacity: 0;
+}
+
+/* ENVELOPE STYLES */
+#envelope-container {
+    position: relative;
+    z-index: 20;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    animation: wiggle 3s ease-in-out infinite;
+}
+
+#envelope-container:hover {
+    animation: none;
+    /* Pause wiggle on hover to indicate interactability focus */
+    transform: scale(1.05);
+}
+
+@keyframes wiggle {
+
+    0%,
+    100% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    5% {
+        transform: rotate(1deg) scale(1.02);
+    }
+
+    10% {
+        transform: rotate(-1deg) scale(1.02);
+    }
+
+    15% {
+        transform: rotate(1deg) scale(1.02);
+    }
+
+    20% {
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+.envelope {
+    width: 450px;
+    /* Made bigger */
+    height: 300px;
+    /* Made bigger */
+    background-color: var(--envelope-color);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(139, 69, 19, 0.2) inset;
+    /* Burnt/old effect */
+    background-image: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+    /* Texture */
+    background-blend-mode: multiply;
+}
+
+/* Burnt edges for envelope */
+.envelope::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    box-shadow: 0 0 20px 5px rgba(160, 82, 45, 0.5) inset;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0;
+    border-top: 150px solid var(--envelope-shadow);
+    /* Adjusted for new height */
+    border-left: 225px solid transparent;
+    /* Adjusted for new width */
+    border-right: 225px solid transparent;
+    /* Adjusted for new width */
+    transform-origin: top;
+    transition: transform 0.6s ease-in-out, z-index 0.6s linear;
+    z-index: 5;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.2));
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.pocket {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-bottom: 150px solid var(--envelope-color);
+    /* Adjusted */
+    border-left: 225px solid transparent;
+    /* Adjusted */
+    border-right: 225px solid transparent;
+    /* Adjusted */
+    border-top: 150px solid transparent;
+    /* Adjusted */
+    z-index: 4;
+    filter: drop-shadow(0 -2px 5px rgba(0, 0, 0, 0.1));
+}
+
+/* Texture for pocket and flap to match */
+.pocket::after,
+.flap::after {
+    /* It's hard to texture CSS shapes directly with pseudo-elements cleanly without clipping,
+       but we can rely on color and shadow for now or use svg.
+       Let's stick to the main envelope texture showing through or simple colors.
+       Actually, let's just keep the color but maybe add a slight gradient to the colors if possible. */
+    content: '';
+}
+
+.letter-preview {
+    position: absolute;
+    background: #fdf5e6;
+    width: 90%;
+    height: 90%;
+    top: 5%;
+    z-index: 2;
+    transition: transform 0.6s 0.6s ease-out;
+    /* Delay matching flap open */
+    border-radius: 2px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.envelope.open .letter-preview {
+    transform: translateY(-200px);
+    /* Move up more */
+    z-index: 2;
+}
+
+
+.heart-seal {
+    position: absolute;
+    top: 110px;
+    /* Adjusted for new size */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 60px;
+    z-index: 6;
+    transition: opacity 0.3s ease;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+    cursor: pointer;
+}
+
+.envelope.open .heart-seal {
+    opacity: 0;
+}
+
+/* Ribbon */
+.ribbon-vertical {
+    position: absolute;
+    width: 40px;
+    height: 100%;
+    background: var(--accent-color);
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    z-index: 3;
+    background-image: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%);
+}
+
+.open-text {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    z-index: 10;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    font-family: 'Great Vibes', cursive;
+}
+
+/* Photos */
+.photos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.profile-pic {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.profile-pic:hover {
+    transform: scale(1.1);
+}
+
+.heart-divider {
+    font-size: 2rem;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.paper-letter {
+    background-color: var(--paper-color);
+    width: 100%;
+    max-width: 500px;
+    padding: 60px 40px 40px 40px;
+    /* More padding top */
+    border-radius: 5px;
+    box-shadow:
+        0 1px 4px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(0, 0, 0, 0.1) inset,
+        0 0 20px rgba(139, 69, 19, 0.2) inset;
+    position: relative;
+    transform: rotate(0deg);
+    /* Reset rotation for cleaner reading */
+    border: 1px solid #e6dace;
+    animation: fadeIn 1s ease-in forwards;
+    max-height: 80vh;
+    /* Reduced slightly to show stacking */
+    overflow-y: auto;
+    /* Stacked paper effect */
+    background-image:
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)),
+        url('https://www.transparenttextures.com/patterns/aged-paper.png');
+}
+
+/* Custom Scrollbar for the letter */
+.paper-letter::-webkit-scrollbar {
+    width: 6px;
+}
+
+.paper-letter::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.paper-letter::-webkit-scrollbar-thumb {
+    background-color: rgba(90, 62, 54, 0.3);
+    border-radius: 4px;
+}
+
+.paper-letter::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(90, 62, 54, 0.5);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Celebration Overlay */
+#celebration-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--bg-color);
+    /* Match main bg */
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.4) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.4) 0%, transparent 20%);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#celebration-container.hidden {
+    display: none;
+}
+
+.celebration-content {
+    position: relative;
+    text-align: center;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.celebration-content h1 {
+    font-family: 'Great Vibes', cursive;
+    /* Match letter title font */
+    font-size: 5rem;
+    color: var(--accent-color);
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.cr7-gif {
+    max-width: 90%;
+    max-height: 75vh;
+    /* Larger */
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+    position: relative;
+}
+
+.roses-left,
+.roses-right {
+    position: absolute;
+    bottom: -30px;
+    /* Moved up slightly */
+    width: 350px;
+    /* Slightly larger roses */
+    z-index: 101;
+    pointer-events: none;
+}
+
+.roses-right {
+    right: -50px;
+    /* Overlap more */
+    transform: rotate(-20deg);
+}
+
+.roses-left {
+    left: -100px;
+    transform: rotate(20deg) scaleX(-1);
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Burnt edges effect using pseudo-elements */
+.paper-letter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    box-shadow: 0 0 15px 2px rgba(160, 82, 45, 0.4) inset;
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+.paper-letter::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+    opacity: 0.3;
+    pointer-events: none;
+    border-radius: 5px;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    color: var(--accent-color);
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+p {
+    font-size: 2rem;
+    color: var(--text-color);
+    line-height: 1.6;
+    text-align: center;
+}
+
+.actions {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+button {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 10px 40px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+}
+
+#yes-btn {
+    background: var(--accent-color);
+    z-index: 10;
+}
+
+#no-btn {
+    background: #8e8e8e;
+    font-size: 1.2rem;
+    /* Slightly smaller maybe? */
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotate(-1deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(1deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(-1deg);
+    }
+}
+
+/* Only animate the envelope if it's visible, or the letter if visible */
+/* .paper-letter {
+    animation: float 6s ease-in-out infinite; 
+} */
+/* Disabling float for now to keep things simple with transitions */

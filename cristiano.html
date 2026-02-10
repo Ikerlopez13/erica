@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡SIIUUU!</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            /* Override to ensure it's centered and clean, but keeps the background from style.css */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+            margin: 0;
+            height: 100vh;
+        }
+
+        img {
+            max-width: 80%;
+            max-height: 80vh;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div style="position: relative; text-align: center;">
+        <h1
+            style="color: white; font-family: 'Great Vibes', cursive; font-size: 4rem; margin-bottom: 20px; text-shadow: 0 0 10px #d32f2f;">
+            ¡Nos vemos el sábado!</h1>
+        <img src="dancing-cristiano.gif" alt="Cristiano Dancing" style="display: block; margin: 0 auto;">
+        <img src="roses-bouquet.png" alt="Rosas"
+            style="position: absolute; bottom: -50px; right: -100px; width: 300px; transform: rotate(-20deg); z-index: 101; pointer-events: none;">
+        <img src="roses-bouquet.png" alt="Rosas"
+            style="position: absolute; bottom: -50px; left: -100px; width: 300px; transform: rotate(20deg) scaleX(-1); z-index: 101; pointer-events: none;">
+    </div>
+
+    <script>
+        // Confetti logic
+        function createConfetti(amount = 150) {
+            const colors = ['#ff6b6b', '#feca57', '#ff9ff3', '#54a0ff', '#5f27cd'];
+
+            for (let i = 0; i < amount; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'absolute';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.borderRadius = '50%';
+                confetti.style.zIndex = '999'; // Behind the image but on top of background
+                document.body.appendChild(confetti);
+
+                const animation = confetti.animate([
+                    { transform: `translate3d(0,0,0)`, opacity: 1 },
+                    { transform: `translate3d(${Math.random() * 100 - 50}px, 100vh, 0)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 2000 + 1500,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    delay: Math.random() * 1000 // Random start times
+                });
+
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+
+        // Run confetti continuously
+        createConfetti(100);
+        setInterval(() => createConfetti(50), 2000);
+    </script>
+</body>
+
+</html>
